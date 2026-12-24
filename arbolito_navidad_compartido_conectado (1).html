@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestros deseos de Navidad 🎄</title>
+<style>
+:root{--pine:#174b37;--deep:#103728;--gold:#f5d98b;--cream:#fff9ed;--rose:#d97d83}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#fffaf0;background:radial-gradient(circle at top,#286348,#102f25 68%,#0a211b);min-height:100vh}
+main{width:min(960px,100%);margin:auto;padding:28px 18px 60px;text-align:center}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:12px 0 8px;color:#ffe8ad;text-shadow:0 3px 12px #071d16}
+.sub{font-family:Arial,sans-serif;line-height:1.6;color:#f8ead0;margin:0 auto 22px;max-width:650px}
+.tree-wrap{display:flex;justify-content:center;margin:10px auto 20px}
+.tree{position:relative;width:min(440px,94vw);height:500px}
+.star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:52px;color:#ffe28a;text-shadow:0 0 20px #ffd66b;z-index:3}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #1e704d;filter:drop-shadow(0 5px 3px #08251b)}
+.t1{top:52px;--w:82px;--h:118px}.t2{top:132px;--w:132px;--h:158px;border-bottom-color:#1a6244}.t3{top:235px;--w:190px;--h:190px;border-bottom-color:#15573d}
+.trunk{position:absolute;top:410px;left:50%;transform:translateX(-50%);width:58px;height:65px;background:#80512f;border-radius:5px}
+.ornament{position:absolute;z-index:4;border:2px solid #ffe8b0;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font:24px Arial;cursor:pointer;box-shadow:0 2px 10px #071d16;background:linear-gradient(145deg,#e9b84f,#a94c4c);transition:transform .15s}
+.ornament:nth-of-type(odd){background:linear-gradient(145deg,#e9c7a1,#b65e68)}
+.ornament:hover{transform:scale(1.12)}
+.tree-hint{font:14px Arial,sans-serif;color:#f8e8c9;margin-top:-8px}
+.panel{background:#fff9ed;color:#294536;border-radius:20px;padding:22px;margin:30px auto 0;max-width:720px;box-shadow:0 12px 35px #071d1655;text-align:left}
+.panel h2{color:#174b37;text-align:center;margin:0 0 8px}
+.panel p{font:15px/1.5 Arial,sans-serif;text-align:center}
+form{display:grid;gap:10px;margin-top:16px}
+label{font: bold 14px Arial,sans-serif}
+input,textarea,select{width:100%;border:1px solid #c9d6c9;border-radius:10px;padding:12px;font:16px Arial,sans-serif;background:white;color:#243c30}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:999px;background:#1d6548;color:white;padding:12px 20px;font:bold 15px Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status{font:14px Arial,sans-serif;min-height:20px;text-align:center;margin-top:10px;color:#315d43}
+.wishes{display:grid;gap:10px;margin-top:16px}
+.wish{background:#f0f4e9;border-left:4px solid #c69b4d;border-radius:10px;padding:12px 14px;font:15px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.wish small{display:block;color:#718071;margin-top:5px}
+.modal{position:fixed;inset:0;background:#061a14cc;display:none;place-items:center;padding:20px;z-index:10}
+.modal.open{display:grid}
+.modal-card{max-width:520px;width:100%;background:#fff9ed;color:#254333;border-radius:20px;padding:26px;text-align:center;box-shadow:0 15px 50px #0008}
+.modal-card p{font-size:20px;line-height:1.55}
+.modal-card button{margin-top:10px}
+footer{font:13px Arial,sans-serif;color:#e3d9c1;margin-top:30px}
+@media(max-width:420px){.tree{height:450px}.t1{top:48px}.t2{top:122px}.t3{top:218px}.trunk{top:390px}.ornament{width:42px;height:42px;font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Nuestros deseos de Navidad</h1>
+<p class="sub">Un arbolito lleno de deseos para vos y para nosotros. Tocá cada adorno para descubrir uno. Que esta sea una de tantas Navidades compartidas. ❤️</p>
+<div class="tree-wrap">
+<div class="tree" aria-label="Árbol de Navidad con 24 deseos">
+<div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div>
+</div>
+</div>
+<div class="tree-hint">✨ Tocá los adornitos para abrir cada deseo ✨</div>
+<section class="panel">
+<h2>Un espacio para nuestros deseos</h2>
+<p>También podemos escribir deseos nuevos y compartirlos. Lo que agregue cada uno aparecerá acá para que ambos puedan leerlo.</p>
+<form id="wishForm">
+<div><label for="author">¿Quién escribe?</label><select id="author" required><option value="">Elegí tu nombre</option><option>Yo</option><option>Mi amor</option></select></div>
+<div><label for="message">Nuestro deseo</label><textarea id="message" maxlength="500" placeholder="Escribí tu deseo acá..." required></textarea></div>
+<button id="sendBtn" type="submit">Compartir deseo ❤️</button>
+</form>
+<div class="status" id="status" aria-live="polite"></div>
+<h2 style="margin-top:22px">Nuestros deseos compartidos</h2>
+<div id="sharedWishes" class="wishes"><div class="wish">Cargando los deseos...</div></div>
+</section>
+<footer>Hecho con amor para nuestra Navidad ❤️</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal-card"><div style="font-size:34px">🎄❤️</div><p id="modalText"></p><button id="closeModal">Cerrar</button></div>
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyOxbDAjWOK489ptq8rrh77LKcZ8U7jWGw9Esn6gOBSzuiuRI7Qo5lP_zhDXB2McnY0fg/exec";
+const wishes = [
+"Deseo que nunca se borre esa sonrisa tan hermosa que tenés, mi amor, aun cuando las cosas no salgan como esperabas.",
+"Deseo que cada sueño y meta que tengas se hagan realidad y se cumplan.",
+"Deseo que nunca dudes de lo capaz que sos para conseguir todo lo que te propongas.",
+"Deseo que tengas mucha salud y que puedas disfrutar de cada etapa hermosa que te espera.",
+"Deseo que Dios te sorprenda con oportunidades que te acerquen a todo lo que anhelás.",
+"Deseo que nunca pierdas esa esencia tan tuya que te hace una persona única.",
+"Deseo que encuentres tranquilidad incluso cuando tengas muchas cosas en la cabeza.",
+"Deseo que cada esfuerzo que hacés tenga una recompensa hermosa.",
+"Deseo que siempre estés rodeado de personas que te quieran sinceramente.",
+"Deseo que tengas el valor de perseguir incluso esas metas que quizás ves muy de lejos.",
+"Deseo que nunca te falten fuerzas para comenzar de nuevo cuando algo no salga bien.",
+"Deseo que puedas sentirte orgulloso de la persona en la que te estás convirtiendo.",
+"Deseo que este nuevo año esté lleno de experiencias que te hagan crecer y aprender.",
+"Deseo que nunca te falten motivos para agradecer por las cosas lindas de tu vida, y aun de las malas, porque de todo se aprende.",
+"Deseo que puedas cumplir todas esas metas por las que tanto trabajás.",
+"Deseo que sigamos encontrando razones para elegirnos y cuidarnos cada día.",
+"Deseo que podamos conocer y experimentar mil cosas juntos y tener recuerdos inolvidables.",
+"Deseo que nunca dejemos de compartir nuestros sueños y proyectos.",
+"Deseo que nuestra relación siga creciendo con amor, paciencia, respeto y comprensión.",
+"Deseo que tengamos muchísimas Navidades más para compartir.",
+"Deseo que nunca nos falten las ganas de sorprendernos y seguir enamorándonos.",
+"Deseo que podamos alcanzar todas esas cosas que alguna vez imaginamos juntos.",
+"Deseo que siempre encontremos en el otro un lugar de tranquilidad, confianza y compañía.",
+"Deseo que esta Navidad sea apenas una de las tantas celebraciones hermosas que todavía nos quedan por vivir."
+];
+const tree=document.querySelector('.tree');
+const positions=[
+[50,18],[34,29],[66,29],[50,38],[22,43],[42,48],[62,48],[78,43],
+[15,59],[32,61],[50,59],[68,61],[85,59],[25,76],[42,76],[58,76],[75,76],
+[36,88],[50,87],[64,88],[44,31],[56,42],[36,69],[64,69]
+];
+wishes.forEach((w,i)=>{
+ const b=document.createElement('button');b.className='ornament';b.type='button';b.textContent='✦';
+ b.style.left=positions[i][0]+'%';b.style.top=positions[i][1]+'%';b.style.transform='translate(-50%,-50%)';
+ b.setAttribute('aria-label','Abrir deseo '+(i+1));b.addEventListener('click',()=>openWish(w));tree.appendChild(b);
+});
+function openWish(w){document.getElementById('modalText').textContent=w;document.getElementById('modal').classList.add('open')}
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+function jsonp(params){
+ return new Promise((resolve,reject)=>{
+  const cb='gs_cb_'+Math.random().toString(36).slice(2);
+  const script=document.createElement('script');
+  const timer=setTimeout(()=>{cleanup();reject(new Error('La conexión tardó demasiado.'))},15000);
+  function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}
+  window[cb]=(data)=>{cleanup();resolve(data)};
+  script.onerror=()=>{cleanup();reject(new Error('No se pudo conectar con la hoja.'))};
+  const query=new URLSearchParams({...params,callback:cb});
+  script.src=API_URL+'?'+query.toString();document.body.appendChild(script);
+ });
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadWishes(){
+ const box=document.getElementById('sharedWishes');
+ try{
+  const data=await jsonp({action:'list'});
+  if(!data.ok)throw new Error(data.error||'No se pudieron cargar los deseos.');
+  if(!data.wishes||!data.wishes.length){box.innerHTML='<div class="wish">Todavía no agregaron deseos. ¡Pueden escribir el primero! ❤️</div>';return}
+  box.innerHTML=data.wishes.slice().reverse().map(x=>'<div class="wish">'+escapeHtml(x.message)+'<small>— '+escapeHtml(x.author)+'</small></div>').join('');
+ }catch(e){box.innerHTML='<div class="wish">No pudimos cargar los deseos compartidos. Revisá que la implementación de Apps Script esté publicada y que la hoja tenga los encabezados Nombre, Deseo y Fecha.</div>';document.getElementById('status').textContent=e.message}
+}
+document.getElementById('wishForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const author=document.getElementById('author').value;
+ const message=document.getElementById('message').value.trim();
+ const btn=document.getElementById('sendBtn'),status=document.getElementById('status');
+ if(!author||!message)return;
+ btn.disabled=true;status.textContent='Compartiendo tu deseo...';
+ try{
+  const data=await jsonp({action:'add',author,message});
+  if(!data.ok)throw new Error(data.error||'No se pudo guardar el deseo.');
+  document.getElementById('message').value='';status.textContent='¡Tu deseo se compartió! ❤️';await loadWishes();
+ }catch(err){status.textContent='No se pudo compartir: '+err.message}
+ finally{btn.disabled=false}
+});
+loadWishes();
+</script>
+</body>
+</html>
